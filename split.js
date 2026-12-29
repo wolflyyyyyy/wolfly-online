@@ -2,6 +2,7 @@ const intro = document.querySelector('#intro');
 const alias = document.querySelector('#alias');
 const home = document.querySelector('#about');
 const header = document.querySelector('.mast');
+const journal = document.querySelector('#moments');
 const nav = document.querySelectorAll('nav a[href^="#"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const word = document.querySelector('.wordmark');
@@ -24,7 +25,8 @@ alias.onclick = () => {
 
 function syncView() {
   const threshold = header.offsetHeight + innerHeight * .32;
-  const here = home.getBoundingClientRect().top <= threshold ? '#about' : '#top';
+  const here = journal.getBoundingClientRect().top <= threshold ? '#moments'
+    : home.getBoundingClientRect().top <= threshold ? '#about' : '#top';
   header.classList.toggle('raised', scrollY > 5);
   if (header.dataset.section !== here) {
     header.dataset.section = here;

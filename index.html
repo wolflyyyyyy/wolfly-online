@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wolfly · 个人主页</title>
-  <meta name="description" content="欢迎来到 Wolfly 的个人网站。这里有我的实习经历和个人作品。">
+  <meta name="description" content="欢迎来到 Wolfly 的个人网站。这里有我的实习经历、作品、兴趣，还有偶尔想说的几句话。">
   <link rel="icon" href="assets/ly.svg">
   <link rel="stylesheet" href="split.css">
   <link rel="stylesheet" href="homepage.css">
   <script src="split.js" defer></script>
   <noscript><style>#alias .hint { display: none } #alias { pointer-events: none }</style></noscript>
-</head>
+<script defer src="feed.js"></script></head>
 <body id="top">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
@@ -30,7 +30,8 @@
     <nav aria-label="主导航">
       <a href="#top" aria-current="location">首页</a>
       <a href="#about">个人介绍</a>
-      <a href="work/">工作版 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#moments">碎碎念</a>
+      <a href="books/">书架 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
   <main>
@@ -82,7 +83,7 @@
           </svg>
         </div>
         <h2 id="work-title">个人介绍<span>（工作版）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></h2>
-        <p id="work-desc">实习经历和个人作品</p>
+        <p id="work-desc">实习经历、作品和笔记</p>
       </div>
     </a>
 
@@ -127,7 +128,11 @@
       </svg>
     </a>
     </section>
-    
+    <section id="moments" aria-labelledby="journal-title">
+      <div class="journal-head">
+        <h2 id="journal-title">碎碎念<span>.</span></h2>
+      </div>
+      <div id="local-posts" aria-live="polite"><a href="journal.txt">读文字版 ↗</a></div></section>
   </main>
   <footer>
     <span>© Wolfly</span>

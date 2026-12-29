@@ -22,9 +22,9 @@ footer{justify-content:flex-end}
 
 .education{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
 .education span{font-size:13px;color:#696660}
-.skills{display:grid;grid-template-columns:max-content 1fr;gap:5px 20px;margin:22px 0 0;font-size:15px}
-.skills dt{font-weight:600}
-.skills dd{margin:0;color:#494742;text-wrap:balance}
+
+
+
 
 .all-notes{display:flex;align-items:center;gap:24px;padding:24px 28px;background:#f4f0e7;border-radius:10px;font-size:21px;font-weight:bold}
 .all-notes svg{margin-left:auto;width:42px;height:42px;padding:10px;border-radius:50%;background:var(--red);color:#fff}
@@ -41,30 +41,38 @@ footer{justify-content:flex-end}
   .all-notes:hover svg{transform:translate(2px,-2px)}
 }
 @media(max-width:760px){
-  .skills{font-size:14px;gap:6px 14px;margin-top:16px}
+
   .all-notes{padding:18px 16px;font-size:19px;gap:14px}
   .all-notes svg{width:36px;height:36px;padding:8px}
 }
+#proof article{border-top:1px solid #d8d4cb;padding:21px 0}
+#proof article:first-of-type{border-top:2px solid}
+#proof article p{font-size:15px;line-height:1.85;max-width:46em;margin:9px 0;color:#4c4640}
+#proof article a{font-size:14px;color:#a82d1c;text-underline-offset:4px}
+#proof article a:hover{text-decoration:underline}
 </style>
-<header id="top"><a href="#top" class="sig"><img class="seal" src="../assets/ly.svg" alt="">李沿宏</a><nav><a href="#jobs">经历</a><a href="#projects">作品</a><a class="home" href="../">进入个人网站 ↗</a></nav></header>
+<header id="top"><a href="#top" class="sig"><img class="seal" src="../assets/ly.svg" alt="">李沿宏</a><nav><a href="#jobs">经历</a><a href="#projects">作品</a><a href="../books/index.html">笔记 ↗</a><a class="home" href="../">进入个人网站 ↗</a></nav></header>
 <main><div class="intro"><div><h1>Wolfly<span>.</span></h1><strong>李沿宏　/　AI 产品与全栈开发</strong>
 <p class="education">中国传媒大学 · 数字媒体技术本科<span>2023.09 入学，预计 2027.06 毕业</span></p>
-<dl class="skills" aria-label="专业技能">
-  <dt>产品设计</dt><dd>业务访谈、需求拆解、PRD、交互原型</dd>
-  <dt>Agent</dt><dd>工具调用、MCP 接入、异步任务恢复</dd>
-  <dt>全栈开发</dt><dd>React、TypeScript、Spring Boot、Python</dd>
-</dl></div>
+</div>
 <button id="desk" aria-label="和工作中的 Wolfly 打招呼"><img src="../assets/desk.webp" alt="" draggable="false"><span id="bubble" aria-hidden="true" hidden></span></button><span class="sr" role="status"></span></div>
 <section id="jobs"><h2>实习经历 <small>EXPERIENCE</small></h2>
-<details><summary><b>字节跳动</b><span>AI 产品经理 · 财务核查 Agent</span><time>2026.06 起</time></summary><div class="resume"><div><b>财务核查平台</b>在带教指导下梳理核查流程，完成交互设计和前后端原型。前端用 React 和 TypeScript，后端用 Java 和 Spring Boot。</div><div><b>Agent 执行</b>接入只读查询、任务轮询与取消。用任务 ID 跟踪长查询，结果返回后恢复原会话。代码提交与审批记录无法匹配时，转人工复核。</div><div><b>验证</b>模拟断线、重复事件和任务中止，检查 SSE 重连、事件去重和历史恢复。原型通过内部阶段验证，未投入生产。</div></div></details>
-<details><summary><b>魅 KTV</b><span>AI 算法研发 · 演唱分析与荐歌</span><time>2025.10 — 2026.05</time></summary><div class="resume"><div><b>演唱分析与推荐</b>完成手机端唱后评价原型。用 3D-Speaker 提取声纹向量、匹配相似歌手，再结合用户音区、技巧得分和歌曲高音分布筛选曲目。</div><div><b>评价模型</b>参与演唱技巧识别和声音特征分析，使用结构化演唱数据微调 Qwen2.5-7B-Instruct 唱后评价模块。</div><div><b>算法知识库</b>用 RAGFlow 搭建内部文档问答工具。按文档层级调整切片，用同一组问题比较召回数量、阈值和重排对检索结果的影响。</div></div></details>
-<details><summary><b>新华社</b><span>大模型项目组 · 新闻文本标注</span><time>2025.05 — 2025.09</time></summary><div class="resume"><div><b>新闻文本标注</b>学习新闻分类和命名实体识别的标注规则，练习判断新闻类别、标出人名、地名和机构名的起止位置。</div></div></details>
+<details><summary><b>字节跳动</b><span>AI 产品经理 · 财务核查 Agent</span><time>2026.06 起</time></summary><div class="resume"><div><b>财务核查平台</b>在带教指导下梳理核查流程，完成交互设计和前后端原型。前端用 React 和 TypeScript，后端用 Java 和 Spring Boot。</div><div><b>Agent 执行</b>接入只读查询、任务轮询与取消。用任务 ID 跟踪长查询，结果返回后恢复原会话。代码提交与审批记录无法匹配时，转人工复核。</div><div><b>验证</b>模拟断线、重复事件和任务中止，检查 SSE 重连、事件去重和历史恢复。原型通过内部阶段验证，未投入生产。</div><small>实习笔记</small><a href="../books/resume.html">Agent 长任务的中断与恢复 ↗</a><a href="../books/evidence.html">做财务核查时，对人工复核的一点思考 ↗</a></div></details>
+<details><summary><b>魅 KTV</b><span>AI 算法研发 · 演唱分析与荐歌</span><time>2025.10 — 2026.05</time></summary><div class="resume"><div><b>演唱分析与推荐</b>完成手机端唱后评价原型。用 3D-Speaker 提取声纹向量、匹配相似歌手，再结合用户音区、技巧得分和歌曲高音分布筛选曲目。</div><div><b>评价模型</b>参与演唱技巧识别和声音特征分析，使用结构化演唱数据微调 Qwen2.5-7B-Instruct 唱后评价模块。</div><div><b>算法知识库</b>用 RAGFlow 搭建内部文档问答工具。按文档层级调整切片，用同一组问题比较召回数量、阈值和重排对检索结果的影响。</div><small>实习笔记</small><a href="../books/voice.html">做荐歌时对音色和音域的几点思考 ↗</a><a href="../books/review.html">唱后评价模型的微调笔记 ↗</a></div></details>
+<details><summary><b>新华社</b><span>大模型项目组 · 新闻文本标注</span><time>2025.05 — 2025.09</time></summary><div class="resume"><div><b>新闻文本标注</b>学习新闻分类和命名实体识别的标注规则，练习判断新闻类别、标出人名、地名和机构名的起止位置。</div><small>实习笔记</small><a href="../books/entity.html">第一次学新闻标注的收获 ↗</a></div></details>
 </section>
 <section id="projects"><h2>个人作品 <small>PROJECTS</small></h2>
-<details><summary><b>Canto Loop</b><span>外语精听桌面应用</span><time>音视频 · Agent</time></summary><p>把一段视频拆成可以逐句听、反复练的学习材料。笔记记住时间点，点一下就能回到那句原声。我把播放器、转写和笔记等 26 个操作做成工具，执行后检查应用里的实际状态。</p></details>
+<details><summary><b>Canto Loop</b><span>外语精听桌面应用</span><time>音视频 · Agent</time></summary><p>把一段视频拆成可以逐句听、反复练的学习材料。笔记记住时间点，点一下就能回到那句原声。我把播放器、转写和笔记等 26 个操作做成工具，执行后检查应用里的实际状态。<br><a href="../books/loop.html">给播放器接入工具调用的记录 ↗</a></p></details>
 <details><summary><b>EvoAgent</b><span>多智能体代码审查</span><time>Multi-Agent</time></summary><p>一个 Agent 分派任务，其他 Agent 分别查找问题和复核证据。我把 100 条合成代码变更按仓库分组，留出 20 条单独检查漏报和误报。</p></details>
 </section>
-</main>
+<section id="proof"><h2>我写过的代码 <small>GITHUB</small></h2>
+<article><b>给 Agent 的规则做版本管理</b><p>把用户反馈写成候选规则后，先跑评测，再决定要不要启用。新规则出现问题，可以退回上一个版本。</p><a href="https://github.com/wolflyyyyyy/ruleflow-agent-core">RuleFlow Agent Core · 查看评测与回退逻辑 ↗</a></article>
+<article><b>从一句话截到另一句话</b><p>给出网页地址和首尾两句话，用 Playwright 在页面里定位文字，算出截图范围。遇到跨屏的长段落，也能一次截完。</p><a href="https://github.com/wolflyyyyyy/screenshot-mcp">Screenshot MCP · 查看截图实现 ↗</a></article></section>
+<section id="notes"><a class="all-notes" href="../books/index.html">
+  <span class="mini-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  全部笔记
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+</a></section></main>
 <footer><a href="#top">回到顶部 ↑</a></footer>
 <script>
 const bubble=document.querySelector('#bubble');

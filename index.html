@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wolfly · 个人主页</title>
+  <meta name="description" content="欢迎来到 Wolfly 的个人网站。这里有我的实习经历和个人作品。">
+  <link rel="icon" href="assets/ly.svg">
+  <link rel="stylesheet" href="split.css">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="split.js" defer></script>
+  <noscript><style>#alias .hint { display: none } #alias { pointer-events: none }</style></noscript>
+</head>
+<body id="top">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="arrow" d="M5 19 19 5M5 5H19V19"/>
+      <path id="spark" d="M0-17C1-5 4-2 13 0 3 2 1 5 0 16-2 5-4 2-13 0-4-2-2-5 0-17Z"/>
+      <g id="paw">
+        <path d="M-13 3C-7-7-3-10 2-9S10-3 15 5C20 16 9 20 4 16Q0 14-4 16C-13 20-20 14-13 3Z"/>
+        <ellipse cx="-17" cy="-7" rx="5" ry="7" transform="rotate(-28 -17 -7)"/>
+        <ellipse cx="-7" cy="-17" rx="5.4" ry="7.2" transform="rotate(-12 -7 -17)"/>
+        <ellipse cx="7" cy="-17" rx="5.4" ry="7.2" transform="rotate(12 7 -17)"/>
+        <ellipse cx="17" cy="-7" rx="5" ry="7" transform="rotate(28 17 -7)"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="mast">
+    <a href="#top" class="brand" aria-label="Wolfly 回到首页"><img src="assets/ly.svg" width="58" height="38" alt="">Wolfly<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="#top" aria-current="location">首页</a>
+      <a href="#about">个人介绍</a>
+      <a href="work/">工作版 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="intro" aria-label="首页">
+      <div class="opening">
+        <div class="wordmark">
+          <h1 aria-label="Wolfly">
+            <span class="display" aria-hidden="true"><i>W</i><i>o</i><i>l</i><i>f</i><i>l</i><i>y</i></span>
+          </h1>
+          <div class="mascot" aria-hidden="true">
+            <div class="runner"></div>
+            <svg viewBox="0 0 42 46"><path d="M6 19 12 3M17 27 34 14M21 39 39 36"/></svg>
+          </div>
+          <img class="working" alt="" src="assets/desk.webp" width="780" height="520">
+          <button type="button" id="alias" aria-pressed="false" aria-label="上班，切换到飞书头像" disabled>
+            <span class="flip">
+              <svg class="stamp" viewBox="-33 -36 66 66" aria-hidden="true"><use href="#paw" transform="rotate(17)"/></svg>
+              <span class="badge" aria-hidden="true">沿宏</span>
+            </span>
+            <span class="hint" aria-hidden="true">
+              <svg viewBox="0 0 92 60"><path d="M87 6C63 6 39 8 41 22S67 16 53 10Q25 3 7 54M4 38 7 55 22 47"/></svg>
+              <span>点我上班</span>
+            </span>
+          </button>
+        </div>
+        <div class="about-me">
+          <p class="salute" aria-live="polite"><span>嗨，欢迎来到我的网站</span><b>！</b></p>
+          <p class="guide">正在招人？点开<a href="work/">工作版</a>看看我的经历。<span>交朋友版还在准备中。</span></p>
+        </div>
+      </div>
+      <a class="down" href="#about" aria-label="向下看个人介绍">
+        <svg viewBox="0 0 32 34" aria-hidden="true"><path d="M16 2V30M5 19 16 30 27 19"/></svg>
+      </a>
+    </section>
+    <section id="about" aria-label="个人介绍" tabindex="-1">
+    <a id="work" href="work/" aria-labelledby="work-title" aria-describedby="work-desc">
+      <div class="scene">
+        <div class="art" aria-hidden="true">
+          <svg class="ink" viewBox="0 0 500 350" fill="none">
+            <g class="code" transform="translate(85 101) rotate(-12)" stroke="currentColor" stroke-width="3.8">
+              <path d="M-19-9-32 1-19 10M6-16-5 17M19-10 32 0 19 10"/>
+            </g>
+            <path stroke="var(--red)" stroke-width="5" d="M402 45 409 25M419 54 438 38M426 69 443 64"/>
+            <use href="#spark" transform="translate(39 168) scale(.62)" fill="var(--red)"/>
+          </svg>
+          <img class="desk" src="assets/desk.webp" width="780" height="520" alt="" draggable="false">
+          <svg class="ink" viewBox="0 0 500 350" fill="none">
+            <path class="steam" stroke="#ffedd5" stroke-width="2.4" d="M374 284C364 273 382 269 374 257M385 283C378 276 392 273 388 265"/>
+          </svg>
+        </div>
+        <h2 id="work-title">个人介绍<span>（工作版）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></h2>
+        <p id="work-desc">实习经历和个人作品</p>
+      </div>
+    </a>
+
+    <a id="friends" aria-disabled="true" aria-labelledby="friends-title" aria-describedby="friends-desc">
+      <div class="scene">
+        <div class="art" aria-hidden="true">
+          <svg class="ink" viewBox="0 0 500 350" fill="none">
+            <g class="tune" transform="translate(72 112) rotate(-14)" fill="currentColor">
+              <path d="M0 3V-24L30-29V-2" fill="none" stroke="currentColor" stroke-width="4.5"/>
+              <path d="M0-18 29-23V-30L0-25Z"/>
+              <ellipse cx="-6" cy="4" rx="8" ry="5.8" transform="rotate(-15 -6 4)"/>
+              <ellipse cx="24" cy="-1" rx="8" ry="5.8" transform="rotate(-15 24 -1)"/>
+            </g>
+            <use href="#spark" transform="translate(109 162) scale(.66)" fill="currentColor"/>
+            <use href="#spark" transform="translate(397 58)" fill="currentColor"/>
+            <use href="#spark" transform="translate(420 77) scale(.56)" fill="currentColor"/>
+            <g class="dice" transform="translate(424 202) rotate(16)" stroke="currentColor" stroke-width="3.5">
+              <path d="M-23-12Q-24-15-20-17L-2-25Q0-26 3-25L21-17Q24-16 23-13L22 10Q22 13 19 14L2 24Q0 25-3 24L-21 15Q-23 14-23 11Z M-22-14 0-4 22-14M0-4V24"/>
+              <g stroke="none" fill="currentColor">
+                <ellipse cx="0" cy="-15" rx="4.3" ry="2.6"/>
+                <ellipse cx="-15" cy="-1" rx="2.7" ry="3.3"/>
+                <ellipse cx="-8" cy="11" rx="2.7" ry="3.3"/>
+                <ellipse cx="8" cy="11" rx="2.7" ry="3.3"/>
+                <ellipse cx="16" cy="-2" rx="2.7" ry="3.3"/>
+                <ellipse cx="8" cy="2" rx="2.7" ry="3.3"/>
+                <ellipse cx="16" cy="7" rx="2.7" ry="3.3"/>
+              </g>
+            </g>
+            <path stroke="currentColor" stroke-width="3.5" d="M85 239 69 229M81 252 57 252M84 266 68 274"/>
+          </svg>
+          <div class="cards">
+            <img src="assets/cards.webp" width="836" height="418" alt="" draggable="false">
+          </div>
+        </div>
+        <h2 id="friends-title">个人介绍<span>（交朋友版）</span></h2>
+        <p id="friends-desc">桌游、唱歌和游戏 · 筹备中</p>
+      </div>
+      <svg class="footprints" viewBox="0 0 152 102" fill="currentColor" aria-hidden="true">
+        <use href="#paw" transform="translate(21 82) rotate(42) scale(.58)"/>
+        <use href="#paw" transform="translate(54 42) rotate(23) scale(.66)"/>
+        <use href="#paw" transform="translate(97 31) rotate(45) scale(.72)"/>
+      </svg>
+    </a>
+    </section>
+    
+  </main>
+  <footer>
+    <span>© Wolfly</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

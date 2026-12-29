@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/ly.svg"><title>Wolfly — 李沿宏 · 工作</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1000px,88%);background:#fcfbf7;color:#1b1a18;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif;--red:#d53725}header,nav,footer,.intro,h2,.tools{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:92px}a,button{color:inherit;text-decoration:none;font:inherit}button{border:none;background:none;padding:0}nav,footer{font-size:14px}.sig{display:flex;align-items:center;font-size:17px;gap:11px;font-weight:bold}.seal{width:48px;height:auto}.intro{padding:55px 0 70px}.intro p{margin:0;line-height:1.9;color:#494742}h1{margin:0 0 28px;font:900 clamp(82px,10.4vw,150px)/1 Arial;letter-spacing:-.055em}h1 span{color:var(--red)}.intro strong{font-size:21px;display:block;margin-bottom:8px}#desk{width:38%;max-width:360px;flex:none}h2{justify-content:start;gap:14px;font-size:21px;margin:0;padding:0 0 16px;border-bottom:2px solid}small{font:12px Consolas,monospace;letter-spacing:.09em;color:#746e66}section{margin-bottom:64px;scroll-margin-top:20px}
+summary{list-style:none;display:grid;align-items:center;grid-template-columns:27% 1fr auto 22px;gap:25px;min-height:92px;padding:14px 0}summary::-webkit-details-marker{display:none}summary b{font-size:22px;letter-spacing:-.03em}summary span{color:#504d48}time{color:#696660;font:14px Consolas,monospace}summary:after{content:'+';font:28px Arial;text-align:center}details[open] summary:after{content:'−';color:var(--red)}details{border-bottom:1px solid #d6d3cb}details p{margin:0 7% 26px calc(27% + 25px);max-width:560px;color:#474541;line-height:1.95}a:hover,button:hover,summary:hover b,details[open] b{color:var(--red)}footer{padding:0 0 48px;color:#57534e}button{cursor:pointer}
+@media(max-width:760px){header{height:74px}nav{gap:15px}.intro{position:relative;padding:50px 0 46px;display:block}#desk{position:absolute;width:32%;right:-1%;top:26px}h1{font-size:15vw;margin-bottom:36px}.intro strong{font-size:17px}.intro p{font-size:15px}summary{grid-template-columns:1fr auto 20px;gap:2px 10px;min-height:85px}summary span{grid-row:2;grid-column:1/4;font-size:14px}summary b{font-size:19px}summary:after{grid-column:3;grid-row:1}time{font-size:12px}details p{margin:6px 0 22px;font-size:15px}section{margin-bottom:44px}footer{flex-wrap:wrap;gap:8px}nav a:nth-child(2){display:none}}
+
+.resume{margin:0 5% 32px calc(27% + 25px);line-height:1.9;color:#46423e}.resume div{margin:0 0 13px}.resume b{display:block;color:#191917}.resume a{display:block;text-decoration:underline;text-decoration-color:#bcb6ac;text-underline-offset:5px;padding:4px 0}.resume small{display:block;letter-spacing:0;margin-top:22px;font:14px Arial;color:#706a60}
+@media(max-width:760px){.resume{margin:0 0 20px;font-size:15px}.intro strong{font-size:clamp(14px,4vw,17px)}}
+
+#desk{position:relative;padding:0;line-height:1;user-select:none;color:#241b17}
+#desk img{display:block;width:100%;pointer-events:none}
+#bubble{position:absolute;top:6%;right:78%;white-space:nowrap;font:600 16px/1.5 "Microsoft YaHei",sans-serif;background:white;padding:10px 16px;border:2px solid;border-radius:20px 20px 2px 20px;box-shadow:2px 3px 0 #1b1a18;min-width:118px;text-align:left;pointer-events:none}
+#bubble::after{content:attr(data-rest);visibility:hidden}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+header a{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.home{color:#b83225;font-weight:bold}
+footer{justify-content:flex-end}
+@media(max-width:760px){#desk{position:absolute}#bubble{top:auto;bottom:94%;right:10%;font-size:13px;padding:5px 12px;min-width:105px}nav{gap:12px}header{gap:6px}.sig{gap:5px}.seal{width:40px}}
+@media(max-width:370px){nav{gap:8px;font-size:13px}.sig{font-size:15px}.seal{width:35px}}
+
+.education{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+.education span{font-size:13px;color:#696660}
+.skills{display:grid;grid-template-columns:max-content 1fr;gap:5px 20px;margin:22px 0 0;font-size:15px}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:#494742;text-wrap:balance}
+
+.all-notes{display:flex;align-items:center;gap:24px;padding:24px 28px;background:#f4f0e7;border-radius:10px;font-size:21px;font-weight:bold}
+.all-notes svg{margin-left:auto;width:42px;height:42px;padding:10px;border-radius:50%;background:var(--red);color:#fff}
+.mini-shelf{display:flex;align-items:end;gap:1px;padding:0 10px 0 4px;border-bottom:3px solid #514536}
+.mini-shelf i{display:block;background:#384e4c;width:11px;height:38px;border-radius:2px 2px 0 0}
+.mini-shelf i::before{content:"";display:block;height:2px;margin-top:6px;border-block:1px solid #fff6d9aa}
+.mini-shelf i:nth-child(2){width:9px;height:32px;background:#d7ba87}
+.mini-shelf i:nth-child(3){height:42px;background:#a64736}
+.mini-shelf i:nth-child(4){height:35px;background:#b9c2ad;transform-origin:bottom left;transform:rotate(12deg)}
+.all-notes:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .all-notes,.mini-shelf i,.all-notes svg{transition:color .2s,transform .2s}
+  .all-notes:hover .mini-shelf i:nth-child(3){transform:translateY(-5px)}
+  .all-notes:hover svg{transform:translate(2px,-2px)}
+}
+@media(max-width:760px){
+  .skills{font-size:14px;gap:6px 14px;margin-top:16px}
+  .all-notes{padding:18px 16px;font-size:19px;gap:14px}
+  .all-notes svg{width:36px;height:36px;padding:8px}
+}
+</style>
+<header id="top"><a href="#top" class="sig"><img class="seal" src="../assets/ly.svg" alt="">李沿宏</a><nav><a href="#jobs">经历</a><a href="#projects">作品</a><a class="home" href="../">进入个人网站 ↗</a></nav></header>
+<main><div class="intro"><div><h1>Wolfly<span>.</span></h1><strong>李沿宏　/　AI 产品与全栈开发</strong>
+<p class="education">中国传媒大学 · 数字媒体技术本科<span>2023.09 入学，预计 2027.06 毕业</span></p>
+<dl class="skills" aria-label="专业技能">
+  <dt>产品设计</dt><dd>业务访谈、需求拆解、PRD、交互原型</dd>
+  <dt>Agent</dt><dd>工具调用、MCP 接入、异步任务恢复</dd>
+  <dt>全栈开发</dt><dd>React、TypeScript、Spring Boot、Python</dd>
+</dl></div>
+<button id="desk" aria-label="和工作中的 Wolfly 打招呼"><img src="../assets/desk.webp" alt="" draggable="false"><span id="bubble" aria-hidden="true" hidden></span></button><span class="sr" role="status"></span></div>
+<section id="jobs"><h2>实习经历 <small>EXPERIENCE</small></h2>
+<details><summary><b>字节跳动</b><span>AI 产品经理 · 财务核查 Agent</span><time>2026.06 起</time></summary><div class="resume"><div><b>财务核查平台</b>在带教指导下梳理核查流程，完成交互设计和前后端原型。前端用 React 和 TypeScript，后端用 Java 和 Spring Boot。</div><div><b>Agent 执行</b>接入只读查询、任务轮询与取消。用任务 ID 跟踪长查询，结果返回后恢复原会话。代码提交与审批记录无法匹配时，转人工复核。</div><div><b>验证</b>模拟断线、重复事件和任务中止，检查 SSE 重连、事件去重和历史恢复。原型通过内部阶段验证，未投入生产。</div></div></details>
+<details><summary><b>魅 KTV</b><span>AI 算法研发 · 演唱分析与荐歌</span><time>2025.10 — 2026.05</time></summary><div class="resume"><div><b>演唱分析与推荐</b>完成手机端唱后评价原型。用 3D-Speaker 提取声纹向量、匹配相似歌手，再结合用户音区、技巧得分和歌曲高音分布筛选曲目。</div><div><b>评价模型</b>参与演唱技巧识别和声音特征分析，使用结构化演唱数据微调 Qwen2.5-7B-Instruct 唱后评价模块。</div><div><b>算法知识库</b>用 RAGFlow 搭建内部文档问答工具。按文档层级调整切片，用同一组问题比较召回数量、阈值和重排对检索结果的影响。</div></div></details>
+<details><summary><b>新华社</b><span>大模型项目组 · 新闻文本标注</span><time>2025.05 — 2025.09</time></summary><div class="resume"><div><b>新闻文本标注</b>学习新闻分类和命名实体识别的标注规则，练习判断新闻类别、标出人名、地名和机构名的起止位置。</div></div></details>
+</section>
+<section id="projects"><h2>个人作品 <small>PROJECTS</small></h2>
+<details><summary><b>Canto Loop</b><span>外语精听桌面应用</span><time>音视频 · Agent</time></summary><p>把一段视频拆成可以逐句听、反复练的学习材料。笔记记住时间点，点一下就能回到那句原声。我把播放器、转写和笔记等 26 个操作做成工具，执行后检查应用里的实际状态。</p></details>
+<details><summary><b>EvoAgent</b><span>多智能体代码审查</span><time>Multi-Agent</time></summary><p>一个 Agent 分派任务，其他 Agent 分别查找问题和复核证据。我把 100 条合成代码变更按仓库分组，留出 20 条单独检查漏报和误报。</p></details>
+</section>
+</main>
+<footer><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const bubble=document.querySelector('#bubble');
+const lines=['工作中。。。','请勿打扰','等我下班','右上角回主页 ↗'];
+let next=0, timer;
+document.querySelector('#desk').onclick=()=>{
+  clearTimeout(timer);
+  const line=lines[next];
+  next=(next+1)%lines.length;
+  let i=matchMedia('(prefers-reduced-motion:reduce)').matches?line.length:1;
+  bubble.hidden=false;
+  document.querySelector('.sr').textContent=line;
+  function type(){
+    bubble.textContent=line.slice(0,i);
+    bubble.dataset.rest=line.slice(i++);
+    timer=i<=line.length?setTimeout(type,130):setTimeout(()=>{bubble.hidden=true},2400);
+  }
+  type();
+};
+</script></html>

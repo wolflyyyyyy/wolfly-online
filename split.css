@@ -1,0 +1,204 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #fbf9f2;
+  --ink: #211c19;
+  --red: #d53725;
+  --ease: 250ms cubic-bezier(.22, .66, .29, 1);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#about {
+  position: relative;
+  isolation: isolate;
+  min-height: 480px;
+  height: calc(100svh - var(--bar));
+  --seam: 50%;
+  --slope: min(7vw, 14vh);
+  --size: min(34vw, 52vh, 630px);
+}
+:where(#about) > a {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: clip-path var(--ease);
+}
+#about > a > * { pointer-events: none }
+#work {
+  clip-path: polygon(0 0, calc(var(--seam) + var(--slope) + 1px) 0, calc(var(--seam) - var(--slope) + 1px) 100%, 0 100%);
+}
+#work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#6d4c2010 1px, transparent 1px), linear-gradient(90deg, #6d4c2010 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 37% 61% at 25% 46%, black 20%, transparent 95%);
+}
+#friends {
+  clip-path: polygon(calc(var(--seam) + var(--slope)) 0, 100% 0, 100% 100%, calc(var(--seam) - var(--slope)) 100%);
+  color: #fff8e7;
+  background: radial-gradient(ellipse 40% 48% at 76% 38%, #e94c32, #c53123 89%);
+}
+#friends::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#72170342 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(ellipse 30% 49% at 79% 43%, black, transparent);
+}
+.footprints { position: absolute; right: 1.6%; top: 1.8%; width: clamp(100px, 10vw, 184px); opacity: .32 }
+.scene {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--seam) / 2);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  transition: left var(--ease);
+}
+#friends .scene { left: calc(50% + var(--seam) / 2) }
+.art {
+  width: var(--size);
+  aspect-ratio: 10/7;
+  position: relative;
+  margin: 0 auto clamp(24px, 5vh, 64px);
+  transform-origin: center 84%;
+  transition: transform var(--ease);
+}
+.ink { position: absolute; inset: 0; width: 100%; stroke-linecap: round; stroke-linejoin: round }
+.steam { opacity: .76 }
+.desk {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  inset: auto 0 0;
+}
+.cards {
+  position: absolute;
+  left: 14%;
+  bottom: 0;
+  width: 70%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  filter: drop-shadow(0 7px 4px #68180125);
+}
+/* Same playing poses as the draggable Wolfly on the friends page. */
+.cards img {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: auto;
+  transform: translateX(-50%);
+}
+.scene h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(23px, min(3.2vw, 6.1vh), 64px);
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  margin: 0;
+}
+.go {
+  display: inline-grid;
+  place-items: center;
+  width: .81em;
+  height: .81em;
+  margin-left: .29em;
+  border-radius: 50%;
+  border: .043em solid;
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+.go svg { width: 68%; fill: none; stroke: currentColor; stroke-width: 2.3 }
+.scene p {
+  font-size: clamp(16px, 1.3vw, 23px);
+  margin: 1em 0 0;
+  letter-spacing: .08em;
+}
+#work p { color: #665e57 }
+#friends p { color: white }
+#about > a:focus-visible { outline: none }
+#about > a:focus-visible h2 { outline: 3px dashed; outline-offset: 9px }
+#about > a:active .scene .art { transform: scale(.97) }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  #about[data-side="work"] { --seam: 60% }
+  #about[data-side="friends"] { --seam: 40% }
+  #about[data-side] .art { transform: scale(.87) }
+  #about[data-side="work"] #work .art,
+  #about[data-side="friends"] #friends .art { transform: scale(1.105) }
+  #about[data-side="work"] #work .go {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    transform: translate(4px, -3px);
+  }
+  #about[data-side="friends"] #friends .go {
+    background: #fff8e7;
+    border-color: #fff8e7;
+    color: #ba3022;
+    transform: translate(4px, -3px);
+  }
+  #about[data-side="friends"] .cards img { transform: none }
+  #about[data-side="friends"] .dice,
+  #about[data-side="friends"] .tune,
+  #about[data-side="work"] .code {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: toss .46s ease-out;
+  }
+  #about[data-side="work"] .steam { animation: warm 2.25s ease-out infinite }
+}
+@keyframes toss {
+  40% { translate: 0 -11px; rotate: 14deg }
+  75% { rotate: -6deg }
+}
+@keyframes warm {
+  0% { opacity: 0; translate: 0 5px }
+  30% { opacity: .9 }
+  100% { opacity: 0; translate: -3px -18px }
+}
+
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+  #about { --slope: min(7vw, 5vh); --size: min(65vw, 27svh, 470px) }
+  #work { clip-path: polygon(0 0, 100% 0, 100% calc(50% - var(--slope) + 1px), 0 calc(50% + var(--slope) + 1px)) }
+  #friends {
+    clip-path: polygon(0 calc(50% + var(--slope)), 100% calc(50% - var(--slope)), 100% 100%, 0 100%);
+    background: radial-gradient(ellipse 74% 25% at 50% 67%, #e94c32, #c53123 89%);
+  }
+  #work::before { mask-image: radial-gradient(ellipse 80% 27% at 50% 24%, black, transparent) }
+  #friends::before { mask-image: radial-gradient(ellipse 70% 27% at 50% 72%, black, transparent) }
+  .footprints { top: 51%; right: 0; width: min(24vw, 12svh) }
+  #work .scene, #friends .scene { left: 50%; top: 26% }
+  #friends .scene { top: 74% }
+  .art { margin-bottom: min(2.1svh, 24px) }
+  .scene h2 { font-size: clamp(22px, min(7.4vw, 4.2svh), 50px) }
+  .scene p { font-size: clamp(14px, 1.92svh, 20px); margin-top: .45em; letter-spacing: .04em }
+}
+@media (max-height: 590px) and (max-width: 480px) {
+  #about { --size: min(57vw, 24svh) }
+}
+@media (orientation: landscape) and (max-width: 767px),
+       (orientation: landscape) and (hover: none),
+       (orientation: landscape) and (pointer: coarse) {
+  #about { min-height: 310px; --size: min(34vw, 41svh); --slope: 3svh }
+  .scene { display: grid; grid-template: 1fr 1fr / auto auto; column-gap: 6vw }
+  .art { grid-row: 1 / -1; margin: 0 }
+  .scene h2 { align-self: end; font-size: min(4.2vw, 6svh) }
+  .scene p { font-size: clamp(13px, 3.6svh, 20px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+#friends[aria-disabled]{cursor:default}

@@ -201,4 +201,18 @@ body {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
 
+.sketches .idea { transform-box: fill-box; transform-origin: center; opacity:.86 }
+.sketches :is(.spec,.pad) { --delay:75ms; --twist:-10deg }
+.sketches :is(.cursor,.mic) { --delay:140ms; --twist:11deg }
+@media (prefers-reduced-motion:no-preference) {
+  #about[data-side=work] #work .idea, #about[data-side=friends] #friends .idea,
+  #about > a:focus-visible .idea { animation: ink-hop .58s cubic-bezier(.22,.64,.3,1) var(--delay,25ms) both }
+  @keyframes ink-hop {
+    35% { translate:0 -8px; rotate:var(--twist,8deg); scale:1.075; opacity:1 }
+    72% { translate:0 1px; rotate:-3deg }
+  }
+}
+
+.art .ink{overflow:visible}
+
 #friends[aria-disabled]{cursor:default}

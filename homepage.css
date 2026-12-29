@@ -285,4 +285,15 @@ footer { border-top: 1px solid #40372a32; padding: 20px var(--edge); font-size: 
   .down { bottom: 0 }
 }
 
+@media (max-width:450px) {
+  .mast nav { gap:clamp(7px,2.4vw,11px);font-size:13px }
+  .mast nav svg {display:none}
+  .mast{padding-inline:3.4vw}
+}
+@media (max-width:355px) {
+  .mast .brand {font-size:17px}
+  .mast .brand img {width:28px;margin-right:3px}
+  .mast nav {gap:7px;font-size:12px}
+}
+
 .read-post{display:block;color:inherit}.read-post strong{display:block;font-size:clamp(21px,2vw,30px);margin-bottom:10px;overflow-wrap:anywhere}.read-post span{display:inline-block;margin:14px 0 6px;color:#aa3220;font-weight:600;font-size:14px}.read-post:hover strong{color:#af3020}.post p{white-space:pre-line}

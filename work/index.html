@@ -50,6 +50,24 @@ footer{justify-content:flex-end}
 #proof article p{font-size:15px;line-height:1.85;max-width:46em;margin:9px 0;color:#4c4640}
 #proof article a{font-size:14px;color:#a82d1c;text-underline-offset:4px}
 #proof article a:hover{text-decoration:underline}
+
+.wb-feature{display:grid;grid-template-columns:minmax(320px,44%) 1fr;gap:clamp(22px,4vw,54px);align-items:center;padding:24px 0;border-bottom:1px solid #d6d3cb}
+.wb-feature iframe{display:block;width:100%;height:304px;border:0;border-radius:14px}
+.wb-text h3{font-size:26px;letter-spacing:-.035em;margin:0}.wb-text h3 small{margin-left:6px;letter-spacing:0}
+.wb-text p{font-size:15px;line-height:1.85;color:#514c46;margin:8px 0 10px}
+.wb-text a,#projects h2 a{display:inline-block;padding:7px 0;color:#a42d1e;font-weight:600;font-size:14px}
+.wb-text a+a{margin-left:20px}.wb-text a:hover,#projects h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+#projects h2 a{margin-left:auto}
+@media(max-width:760px){.wb-feature{grid-template-columns:1fr;gap:16px}.wb-text h3{font-size:22px}}
+@media(max-width:380px){#projects h2 small{display:none}}
+/* WolfPeek: retain native controls and keep the layout footprint stable. */
+.peek{--peek-scale:1.028;--peek-rise:-3px;transform-origin:center;position:relative;isolation:isolate;transition:transform .42s cubic-bezier(.2,.76,.18,1),box-shadow .36s ease;scroll-margin-block:24px}
+.peek:has(:focus-visible){outline:2px solid var(--peek-outline,#3567aa);outline-offset:4px}
+@media (hover:hover) and (pointer:fine) and (min-width:700px) and (prefers-reduced-motion:no-preference){
+ .peek:is(:hover,:has(:focus-visible)){transform:translateY(var(--peek-rise)) scale(var(--peek-scale));box-shadow:0 15px 30px -16px #241b1745,0 3px 8px -5px #241b1721;z-index:2}
+}
+@media (prefers-reduced-motion:reduce){.peek{transition:none}}
+
 </style>
 <header id="top"><a href="#top" class="sig"><img class="seal" src="../assets/ly.svg" alt="">李沿宏</a><nav><a href="#jobs">经历</a><a href="#projects">作品</a><a href="../books/index.html">笔记 ↗</a><a class="home" href="../">进入个人网站 ↗</a></nav></header>
 <main><div class="intro"><div><h1>Wolfly<span>.</span></h1><strong>李沿宏　/　AI 产品与全栈开发</strong>
@@ -61,7 +79,18 @@ footer{justify-content:flex-end}
 <details><summary><b>魅 KTV</b><span>AI 算法研发 · 演唱分析与荐歌</span><time>2025.10 — 2026.05</time></summary><div class="resume"><div><b>演唱分析与推荐</b>完成手机端唱后评价原型。用 3D-Speaker 提取声纹向量、匹配相似歌手，再结合用户音区、技巧得分和歌曲高音分布筛选曲目。</div><div><b>评价模型</b>参与演唱技巧识别和声音特征分析，使用结构化演唱数据微调 Qwen2.5-7B-Instruct 唱后评价模块。</div><div><b>算法知识库</b>用 RAGFlow 搭建内部文档问答工具。按文档层级调整切片，用同一组问题比较召回数量、阈值和重排对检索结果的影响。</div><small>实习笔记</small><a href="../books/voice.html">做荐歌时对音色和音域的几点思考 ↗</a><a href="../books/review.html">唱后评价模型的微调笔记 ↗</a></div></details>
 <details><summary><b>新华社</b><span>大模型项目组 · 新闻文本标注</span><time>2025.05 — 2025.09</time></summary><div class="resume"><div><b>新闻文本标注</b>学习新闻分类和命名实体识别的标注规则，练习判断新闻类别、标出人名、地名和机构名的起止位置。</div><small>实习笔记</small><a href="../books/entity.html">第一次学新闻标注的收获 ↗</a></div></details>
 </section>
-<section id="projects"><h2>个人作品 <small>PROJECTS</small></h2>
+<section id="projects"><h2>个人作品 <small>PROJECTS</small><a href="../projects/">全部作品 ↗</a></h2>
+<div class="wb-feature">
+<iframe class="peek" src="../projects/?embed=showcase" title="试用 WolfPeek 项目卡生成器" loading="lazy"></iframe>
+<div class="wb-text"><h3>WolfPeek <small>Codex Skill</small></h3>
+<p>我想让看作品的人能直接试一次。WolfPeek 会读项目代码，挑出最能说明用途的操作，做成一张能嵌进网页的试用卡。</p>
+<a href="../projects/#showcase">试用和导出 ↗</a><a href="https://github.com/wolflyyyyyy/wolfpeek">GitHub ↗</a></div>
+</div>
+<div class="wb-feature">
+<iframe class="peek" src="../projects/?embed=workbench" title="试用随手工作台" loading="lazy"></iframe>
+<div class="wb-text"><h3>随手工作台 <small>Project Workbench</small></h3>
+<p>面试前，我总要找岗位链接、简历和上次的复盘。现在跟 Codex 说一声，就能把它们整理成一页。换个对话也能把进度带走。</p>
+<a href="../projects/#workbench">试试搜索和置顶 ↗</a></div></div>
 <details><summary><b>Canto Loop</b><span>外语精听桌面应用</span><time>音视频 · Agent</time></summary><p>把一段视频拆成可以逐句听、反复练的学习材料。笔记记住时间点，点一下就能回到那句原声。我把播放器、转写和笔记等 26 个操作做成工具，执行后检查应用里的实际状态。<br><a href="../books/loop.html">给播放器接入工具调用的记录 ↗</a></p></details>
 <details><summary><b>EvoAgent</b><span>多智能体代码审查</span><time>Multi-Agent</time></summary><p>一个 Agent 分派任务，其他 Agent 分别查找问题和复核证据。我把 100 条合成代码变更按仓库分组，留出 20 条单独检查漏报和误报。</p></details>
 </section>

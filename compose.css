@@ -1,0 +1,21 @@
+#compose,#diary button{font:inherit;cursor:pointer;border:none}
+#compose{font-size:15px;display:flex;align-items:center;gap:7px;color:#6d5748;background:none;padding:12px 2px}
+#compose:hover,#diary span{color:var(--red)}
+#diary{position:fixed;inset:0;margin:auto;width:min(92vw,486px);max-height:90dvh;overflow:auto;padding:30px;border:none;border-radius:22px;background:#fcfaf5;color:#241e1a;box-shadow:0 22px 90px #271e1433;font:16px/1.6 Arial,"Microsoft YaHei",sans-serif}
+#diary::backdrop{background:#211d19a1;backdrop-filter:blur(5px)}
+#diary [hidden]{display:none!important}
+#diary .shut{position:absolute;right:10px;top:8px;width:40px;height:40px;background:transparent;font-size:25px}
+#diary form{display:grid;gap:13px}
+#diary .hello{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 0 12px}
+#diary .hello img{width:47%}
+#diary .hello strong{font-size:clamp(17px,4vw,24px);line-height:1.4;letter-spacing:-.04em}
+#diary input:not([type=checkbox]),#diary select,#diary textarea{font:inherit;border-radius:9px;border:1px solid #dcd4c8;background:white;color:inherit;padding:11px;width:100%;min-width:0}
+#diary form{grid-template-columns:minmax(0,1fr)}
+#diary textarea{height:25vh;resize:vertical}
+#diary label{font-size:14px}
+#diary .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+#diary .go-edit{background:#251f1c;color:white;padding:12px;border-radius:10px}
+#diary .go-edit:hover{background:#b63224}
+#diary p{font-size:14px;color:#87392a;margin:12px 0 0}
+#diary p:empty{display:none}
+@media(max-width:420px){#diary{padding:24px 17px}#diary .options{grid-template-columns:1fr}}

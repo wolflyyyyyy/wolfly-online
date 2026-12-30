@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WolfDiff · 网站两版对照</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; color: #24241f; background: #f9f8f4; font: 15px/1.5 system-ui, sans-serif }
+    header, nav, .modes, .actions, dialog footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px }
+    header { padding: 8px 12px; border-bottom: 1px solid #d6d2c7 }
+    nav { margin-right: auto }
+    button, .actions a { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 6px; color: inherit; background: transparent; font: inherit; cursor: pointer }
+    button[aria-pressed="true"] { background: #ebe7dd; color: #8b301e; font-weight: 650 }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #8b301e; outline-offset: 2px }
+    .actions a { display: inline-flex; align-items: center; text-decoration: none }
+    #feedback { background: #24241f; color: white }
+    main { display: flex; flex: 1; min-height: 0; gap: 1px; background: #d6d2c7 }
+    section { display: flex; flex: 1; flex-direction: column; min-width: 0; background: #fff }
+    section h2 { margin: 0; padding: 6px 12px; font-size: 13px; border-bottom: 1px solid #e1ddd3 }
+    iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0 }
+    .missing { margin: auto; padding: 16px; text-align: center }
+    dialog { width: min(480px, 94vw); max-height: 88dvh; overflow: auto; border: 0; border-radius: 12px; color: inherit; background: #f9f8f4 }
+    dialog::backdrop { background: #16151270 }
+    dialog h2 { margin: 0 }
+    dialog footer { justify-content: space-between }
+    label { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #dedbd1 }
+    select { flex: none; padding: 6px; font: inherit }
+    #summary { padding: 12px; background: #ebe7dd; white-space: pre-wrap; overflow-wrap: anywhere }
+    [hidden] { display: none !important }
+    @media (max-width: 760px) {
+      header { gap: 4px 6px; padding: 6px }
+      nav { order: 3; width: 100% }
+      header button, header a { padding-inline: 7px; font-size: 14px }
+      .actions { margin-left: auto }
+      [data-mode="both"] { display: none }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="比较页面"></nav>
+    <div class="modes" role="group" aria-label="显示版本">
+      <button type="button" data-mode="A">A 原版</button>
+      <button type="button" data-mode="B">B 新版</button>
+      <button type="button" data-mode="both">并排看</button>
+    </div>
+    <div class="actions">
+      <a id="open" target="_blank" rel="noopener">单独打开 ↗</a>
+      <button type="button" id="feedback">记下取舍</button>
+    </div>
+  </header>
+  <main>
+    <section data-side="A" hidden><h2>A 原版</h2><iframe title="A 原版"></iframe><p class="missing" hidden>原版没有这一页。</p></section>
+    <section data-side="B"><h2>B 新版</h2><iframe title="B 新版"></iframe><p class="missing" hidden>新版没有这一页。</p></section>
+  </main>
+  <noscript><a href="./A/index.html">独立打开原版</a> <a href="./B/index.html">独立打开新版</a></noscript>
+  <dialog aria-labelledby="feedback-title">
+    <footer><h2 id="feedback-title">记下取舍</h2><button type="button" id="close">关闭</button></footer>
+    <p>选择会保存在此浏览器。你可以汇总全部页面的选择。</p>
+    <div id="items"></div>
+    <footer><button type="button" id="show-summary">汇总取舍</button><button type="button" id="copy">复制反馈</button></footer>
+    <p id="summary" hidden></p>
+    <p id="status" role="status"></p>
+  </dialog>
+  <script src="changes.js"></script>
+  <script>
+    // 按站点配置这一段。A 或 B 移除路径表示该版本没有此页。
+    const storageKey = 'wolfdiff.field-notes-v1';
+    const roots = { A: './A/', B: './B/' };
+    const pages = [{"id": "home", "label": "山野手记", "paths": {"A": "index.html", "B": "index.html"}, "items": [{"id": "title", "label": "把刊名换成这一期的标题", "target": "h1"}, {"id": "read", "label": "把阅读入口移到封面上", "targets": {"A": "#read", "B": "#start"}}, {"id": "time", "label": "目录里增加阅读时间", "target": ".chapters"}]}];
+    const $ = selector => document.querySelector(selector);
+    const slots = [...document.querySelectorAll('[data-side]')].map(section => {
+      const version = section.dataset.side;
+      const root = new URL(roots[version], location.href);
+      const paths = new Map(pages.filter(page => page.paths[version]).map(page => [
+        new URL(page.paths[version], root).pathname.slice(root.pathname.length), page,
+      ]));
+      return { version, root, paths, section, frame: section.querySelector('iframe'), path: '', pending: '' };
+    });
+    const nav = $('nav');
+    const modeButtons = [...document.querySelectorAll('[data-mode]')];
+    const compact = matchMedia('(max-width: 760px)');
+    const dialog = $('dialog');
+    const summary = $('#summary');
+    const status = $('#status');
+    const options = { A: '留原版', B: '留新版' };
+    let mode = compact.matches ? (pages[0].paths.B ? 'B' : 'A') : 'both';
+    let selected = pages[0];
+    let suffix = '';
+    let votes = {};
+    try { votes = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+
+    for (const page of pages.filter(page => page.nav !== false)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.page = page.id;
+      button.textContent = page.label;
+      button.onclick = () => { selected = page; suffix = ''; render(); };
+      nav.append(button);
+    }
+
+    function refresh() {
+      for (const button of nav.children) button.setAttribute('aria-pressed', button.dataset.page === selected.id);
+      const slot = slots.find(item => item.version === (mode === 'both' && !selected.paths.B ? 'A' : mode === 'A' ? 'A' : 'B'));
+      const path = selected.paths[slot.version];
+      const open = $('#open');
+      open.hidden = !path;
+      if (path) open.href = new URL(path + suffix, slot.root);
+      open.textContent = mode === 'both' ? (slot.version==='A'?'单独打开原版 ↗':'单独打开新版 ↗') : '单独打开 ↗';
+      const count = Object.values(votes).filter(value => options[value]).length;
+      $('#feedback').textContent = count ? `记下取舍 · ${count}` : '记下取舍';
+    }
+
+    function load(slot) {
+      const relative = selected.paths[slot.version];
+      slot.frame.hidden = !relative;
+      slot.section.querySelector('.missing').hidden = Boolean(relative);
+      if (!relative) {
+        if (slot.path) slot.frame.removeAttribute('src');
+        slot.path = slot.pending = '';
+        return;
+      }
+      const url = new URL(relative + suffix, slot.root);
+      const route = url.pathname.slice(slot.root.pathname.length) + url.search + url.hash;
+      if (slot.path === route) return;
+      slot.path = slot.pending = route;
+      slot.frame.src = url;
+    }
+
+    function render() {
+      if (compact.matches && mode === 'both') mode = 'B';
+      for (const button of modeButtons) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+      for (const slot of slots) {
+        slot.section.hidden = mode !== 'both' && mode !== slot.version;
+        if (slot.section.hidden) {
+          slot.frame.contentWindow?.postMessage('review-pause', slot.root.protocol === 'file:' ? '*' : slot.root.origin);
+        } else {
+          load(slot);
+        }
+      }
+      refresh();
+    }
+
+    addEventListener('message', event => {
+      const slot = slots.find(item => item.frame.contentWindow === event.source);
+      const data = event.data;
+      if (!slot || data?.type !== 'review-route') return;
+      const allowedOrigin = slot.root.protocol === 'file:'
+        ? ['null', 'file://'].includes(event.origin)
+        : event.origin === slot.root.origin;
+      if (!allowedOrigin) return;
+      const page = slot.paths.get(data.path);
+      if (!page || typeof data.suffix !== 'string' || (data.suffix && !/^[?#]/.test(data.suffix))) return;
+      const route = data.path + data.suffix;
+      if (slot.pending && slot.pending !== route) return;
+      slot.pending = '';
+      if (slot.path === route) return;
+      slot.path = route;
+      if (slot.section.hidden) return;
+      selected = page;
+      suffix = data.suffix;
+      if (mode === 'both' && !data.stateOnly) load(slots.find(item => item !== slot));
+      refresh();
+    });
+
+    for (const button of modeButtons) button.onclick = () => { mode = button.dataset.mode; render(); };
+    compact.addEventListener('change', render);
+
+    function showSummary() {
+      const lines = pages.flatMap(page => (page.items || []).filter(item => options[votes[item.id]])
+        .map(item => `${page.label} · ${item.label} · ${options[votes[item.id]]}`));
+      summary.textContent = lines.join('\n') || '还没有选定改动。';
+      summary.hidden = false;
+      return Boolean(lines.length);
+    }
+
+    $('#feedback').onclick = () => {
+      const list = $('#items');
+      list.replaceChildren();
+      summary.hidden = true;
+      status.textContent = '';
+      if (!selected.items?.length) list.textContent = '这一页没有单独的取舍项。';
+      for (const item of selected.items || []) {
+        const label = document.createElement('label');
+        const select = document.createElement('select');
+        label.textContent = item.label;
+        select.add(new Option('待定', ''));
+        for (const [value, name] of Object.entries(options)) select.add(new Option(name, value));
+        select.value = votes[item.id] || '';
+        select.onchange = () => {
+          if (select.value) votes[item.id] = select.value;
+          else delete votes[item.id];
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(votes));
+            status.textContent = '已保存在此浏览器。';
+          } catch {
+            status.textContent = '浏览器无法保存，可在关闭前复制。';
+          }
+          refresh();
+          if (!summary.hidden) showSummary();
+        };
+        label.append(select);
+        list.append(label);
+      }
+      dialog.showModal();
+    };
+
+    $('#close').onclick = () => dialog.close();
+    $('#show-summary').onclick = showSummary;
+    $('#copy').onclick = async () => {
+      if (!showSummary()) return;
+      try {
+        await navigator.clipboard.writeText(summary.textContent);
+        status.textContent = '已复制。';
+      } catch {
+        status.textContent = '可选中上方文字手动复制。';
+      }
+    };
+    render();
+    installChanges({
+      groups: pages,
+      panels: slots.map(slot => ({...slot, side: slot.version})),
+      current: () => selected.id,
+      navigate(page) {
+        selected = page;
+        suffix = '';
+        if (mode !== 'both' && !page.paths[mode]) mode = page.paths.B ? 'B' : 'A';
+        render();
+      }
+    });
+  </script>
+</body>
+</html>

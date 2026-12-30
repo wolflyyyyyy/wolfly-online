@@ -116,60 +116,22 @@ function canto(root,demo){
  $('#markA').onclick=()=>{if(position>duration-.15){$('#hint').textContent='起点太靠后，往前选一点';return} A=position;if(B<=A+.15)B=duration;refresh()}
  $('#markB').onclick=()=>{if(position<=A+.15){$('#hint').textContent='先点波形，在 A 后面选一个终点';return}B=position;repeat=true;seekTo(A);listen()}
  $('#clearAB').onclick=()=>{A=0;B=duration;repeat=false;refresh()}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
- window.addEventListener('pagehide',()=>audio.pause())
- document.addEventListener('stop-player',()=>audio.pause())
+ root.stop=()=>audio.pause()
+
+
  change()
-}
-function spark(root){
- const $=sel=>root.querySelector(sel),text=$('textarea'),tabs=[...root.querySelectorAll('.tabs button')]
- const notes=[text.value,'录一期新手也听得懂的桌游规则。','学会用手机剪一条旅行短片。']
- const plans=[
- ['问 3 位朋友，上一次卡在哪里','画出最关键的一步操作','找一个人试用，记下他停在哪'],
- ['用一句话写出开场','列出三个要拍的镜头','剪出 30 秒试播，发给朋友看'],
- ['选一个可以照着做的小例子','留出 20 分钟，跟着做一遍','关掉教程，独立再做一次']]
- const examples=['先问三位朋友，平时怎么凑一桌','拍一个开局发牌的俯视镜头','选一段 15 秒的旅行素材']
- let type=0,idea=0,last=''
- function choose(i){type=i;tabs.forEach((tab,k)=>tab.setAttribute('aria-pressed',k===i))}
- tabs.forEach((tab,i)=>tab.onclick=()=>choose(i))
- function count(){
-  const n=$('#steps').querySelectorAll(':checked').length
-  $('#doneCount').textContent=n===3?'3 / 3 · 已完成':n+' / 3 完成 · 任务可改写'
-  $('.progress i').style.width=n/3*100+'%'
- }
- function toggle(open){
-  $('#capture').hidden=open;$('#plan').hidden=!open
-  $('#sparkLabel').textContent=open?tabs[type].textContent+' · 我的项目':'刚刚想到'
-  $('#newidea').hidden=open
- }
- text.oninput=()=>$('#create').disabled=!text.value.trim()
- $('#newidea').onclick=()=>{idea=(idea+1)%notes.length;text.value=notes[idea];choose(idea);text.oninput()}
- $('#create').onclick=()=>{
-  const title=text.value.trim()
-  if(!title)return
-  $('#ideaTitle').textContent=title;$('#ideaTitle').title=title
-  const key=type+':'+title
-  if(last!==key){
-   last=key;$('#steps').replaceChildren()
-   plans[type].forEach((s,i)=>{
-    const row=document.createElement('label'),check=document.createElement('input'),task=document.createElement('input')
-    check.type='checkbox';check.onchange=count;check.setAttribute('aria-label','完成任务 '+(i+1))
-    task.type='text';task.maxLength=72;task.setAttribute('aria-label','任务 '+(i+1))
-    task.value=i===0&&notes[type]===title?examples[type]:s
-    row.append(check,task);$('#steps').append(row)
-   })
-  }
-  toggle(true);count()
- }
- $('#editIdea').onclick=()=>toggle(false)
+ return {pause:()=>audio.pause(),cue:i=>seekTo(demo.times[i]),sampleAt:f=>{
+   if(own||playing())return
+   position=start()+f*(end()-start());indicator()
+ },sync:()=>{if(!own&&!playing())audio.currentTime=position}}
 }
 function workbench(root){
  const $=sel=>root.querySelector(sel)
  const docs=[
-  ['MD','项目复盘','两分钟讲清一个取舍','问题　面试资料散落在网页和文件夹。\n\n取舍　做成本地 HTML，搜索和预览不需要服务器。材料有更新时，重新生成同一页。\n\n下一步　准备一次现场演示，用搜索找出这份复盘。'],
+  ['MD','项目复盘','两分钟练习提纲','问题　面试资料散落在网页和文件夹。\n\n取舍　做成本地 HTML，搜索和预览不需要服务器。材料有更新时，重新生成同一页。\n\n下一步　准备一次现场演示，用搜索找出这份复盘。'],
   ['JD','岗位说明','AI 产品经理 · 样例','负责调研用户怎样使用 AI 工具，设计能验证需求的原型，跟进上线反馈。\n\n面试准备　选一个真实需求，讲清做了什么、怎么验证、哪里还要改。'],
   ['TXT','简历草稿','项目经历 · 节选','随手工作台｜设计与开发\n\n整理任务里的常用网站、文件和项目进度。支持搜索、预览、置顶和复制交接信息。\n\n演示材料　面试准备工作台。']]
- const pins=new Set([0]),q=$('input'),rows=$('#rows')
+ const pins=new Set([]),q=$('input'),rows=$('#rows')
  let last=0
  function render(focusId){
   const term=q.value.toLowerCase().trim()
@@ -177,100 +139,32 @@ function workbench(root){
   $('#pins').textContent='已置顶 '+pins.size+' / 3'
   ;[0,1,2].sort((a,b)=>Number(pins.has(b))-Number(pins.has(a))).forEach(i=>{
    const [ext,title,note,body]=docs[i]
-   if(![ext,title,note,body].join(' ').toLowerCase().includes(term))return
+   if(![title,note].join(' ').toLowerCase().includes(term))return
    const row=document.createElement('div');row.className='entry flex'
    const btn=document.createElement('button');btn.className='flex fill'
    btn.innerHTML='<span class="file">'+ext+'</span><strong>'+title+'</strong><span class="cut mini fill">'+note+'</span>'
    btn.setAttribute('aria-label','预览'+title);btn.onclick=()=>{
     last=i;$('#list').hidden=true;$('#read').hidden=false
-    $('#read h3').textContent=title;$('.excerpt').textContent=body;$('#back').focus()
+    $('#read h3').textContent=title;const excerpt=$('.excerpt')
+    excerpt.textContent=body
+    if(!root.auto)$('#back').focus()
    }
    const pin=document.createElement('button');pin.className='pin';pin.textContent=pins.has(i)?'★':'☆'
    pin.setAttribute('aria-label','置顶'+title);pin.setAttribute('aria-pressed',pins.has(i))
    pin.onclick=()=>{if(pins.has(i))pins.delete(i);else pins.add(i);render(i)}
    row.append(btn,pin);rows.append(row)
-   if(focusId===i)pin.focus()
+   if(focusId===i&&!root.auto)pin.focus()
   })
   if(!rows.children.length)rows.innerHTML='<p class="nores">没有找到。试试「简历」或「复盘」。</p>'
  }
  q.oninput=()=>render()
  $('#back').onclick=()=>{$('#list').hidden=false;$('#read').hidden=true;root.querySelector('[aria-label="预览'+docs[last][1]+'"]')?.focus()}
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#read').hidden)$('#back').click()})
- document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('#list').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();q.focus()}})
+ root.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('#list').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();q.focus()}})
  $('#copy').onclick=async()=>{
   const txt='面试准备\n已置顶 '+([...pins].map(i=>docs[i][1]).join('、')||'无')+'\n上次查看 '+docs[last][1]+'\n下一步 用两分钟讲清一次产品取舍。'
   try{await navigator.clipboard.writeText(txt);$('#copy').textContent='已复制 ✓';setTimeout(()=>$('#copy').textContent='复制进度 ↗',1800)}
   catch{window.prompt('复制下面的进度',txt)}
  }
  render()
-}
-const starters={canto,spark,workbench}
-const originals=Object.fromEntries(Object.keys(starters).map(id=>[id,document.querySelector('#'+id+' .panel').outerHTML]))
-const embedded=new URLSearchParams(location.search).get('embed')
-if(embedded==='workbench'){
- const board=document.querySelector('#workbench .panel')
- document.body.replaceChildren(board);document.body.className='single embedded';workbench(board)
-}else{
- for(const id of Object.keys(starters))starters[id](document.querySelector('#'+id+' .panel'),sample)
- if(embedded==='showcase'){
-  const maker=document.querySelector('#showcase .panel')
-  document.body.replaceChildren(maker,document.querySelector('#preview'))
-  document.body.className='single embedded'
- }
- const copyPrompt=document.querySelector('#copy-prompt')
- copyPrompt.onclick=async()=>{
-  const text='用 $wolfpeek 阅读当前项目，比较三个值得演示的功能。挑一个能让访客亲手验证结果的动作，做成可嵌入、可独立打开的小网页。'
-  try{
-   await navigator.clipboard.writeText(text)
-   copyPrompt.textContent='已复制 ✓'
-   setTimeout(()=>copyPrompt.textContent='复制 $wolfpeek 指令',1800)
-  }catch{window.prompt('复制到 Codex',text)}
- }
- const pick=document.querySelector('#pick'),custom=document.querySelector('#custom'),dlg=document.querySelector('#preview'),frame=dlg.querySelector('iframe')
- const maps={
-  canto:['唱会 · 单句循环','选句、慢放，或换成自己的歌。','#1e3528','#cdef70'],
-  spark:['Spark · 从灵感到任务','选模板立项，勾掉第一件事。','#eef0b0','#31371e'],
-  workbench:['面试工作台','查找、预览和置顶资料。','#dceafb','#3363a3']
- }
- function title(){return custom.value.trim()||maps[pick.value][0]}
- function show(){
-  const id=pick.value,[,subtitle,bg,fg]=maps[id]
-  document.querySelector('#outTitle').textContent=title()
-  document.querySelector('#outText').textContent=subtitle
-  const draw=id==='canto'?Array.from({length:15},(_,i)=>{const h=4+12*Math.abs(Math.sin(.71*i));return '<path d="M'+(10+4*i)+' '+(26-h)+'v'+2*h+'"/>'}).join(''):id==='spark'?'<path d="M14 15l3 3 5-7m6 4h36M14 27h6m8 0h26M14 39h6m8 0h31"/>':'<rect x="11" y="10" width="56" height="32" rx="4"/><path d="M11 19h56M27 19v23m8-14h21m-21 7h14"/>'
-  document.querySelector('#thumb').innerHTML='<svg viewBox="0 0 78 52"><rect fill="'+bg+'" width="78" height="52"/><g fill="none" stroke="'+fg+'" stroke-width="2.5" stroke-linecap="round">'+draw+'</g></svg>'
- }
- function page(){
-  const id=pick.value,esc=document.createElement('span');esc.textContent=title()
-  const code='('+starters[id].toString()+')(document.querySelector(".panel"),'+(id==='canto'?JSON.stringify(sample):'null')+')'
-  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc.innerHTML+'</title><style>'+document.querySelector('#studio').textContent+'h2{overflow-wrap:anywhere}</style><body class="single"><h2>'+esc.innerHTML+'</h2>'+originals[id]+'<script>'+code+'<\/script></body></html>'
- }
- pick.onchange=()=>{
-  custom.value=maps[pick.value][0];show()
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
-   document.querySelector('.example').animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})
- }
- custom.oninput=show
- document.querySelector('#look').onclick=()=>{
-  document.dispatchEvent(new Event('stop-player'))
-  if(embedded==='showcase'&&window.parent!==window){
-   const link=document.createElement('a')
-   const tempURL=URL.createObjectURL(new Blob([page()],{type:'text/html;charset=utf-8'}))
-   link.href=tempURL;link.target='_blank';link.rel='noopener';link.click()
-   setTimeout(()=>URL.revokeObjectURL(tempURL),60000)
-   return
-  }
-  frame.srcdoc=page();dlg.showModal()
- }
- const sampleCard=document.querySelector('.example')
- sampleCard.onclick=()=>document.querySelector('#look').click()
- sampleCard.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sampleCard.click()}}
- document.querySelector('#close').onclick=()=>dlg.close()
- dlg.onclose=()=>frame.removeAttribute('srcdoc')
- document.querySelector('#save').onclick=()=>{
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([page()],{type:'text/html;charset=utf-8'}))
-  a.download=pick.value+'-demo.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- }
- show()
 }

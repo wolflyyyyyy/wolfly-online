@@ -52,7 +52,7 @@ footer{justify-content:flex-end}
 #proof article a:hover{text-decoration:underline}
 
 .wb-feature{display:grid;grid-template-columns:minmax(320px,44%) 1fr;gap:clamp(22px,4vw,54px);align-items:center;padding:24px 0;border-bottom:1px solid #d6d3cb}
-.wb-feature iframe{display:block;width:100%;height:304px;border:0;border-radius:14px}
+.wb-feature iframe{display:block;width:100%;height:348px;border:0;border-radius:14px}
 .wb-text h3{font-size:26px;letter-spacing:-.035em;margin:0}.wb-text h3 small{margin-left:6px;letter-spacing:0}
 .wb-text p{font-size:15px;line-height:1.85;color:#514c46;margin:8px 0 10px}
 .wb-text a,#projects h2 a{display:inline-block;padding:7px 0;color:#a42d1e;font-weight:600;font-size:14px}
@@ -68,6 +68,8 @@ footer{justify-content:flex-end}
 }
 @media (prefers-reduced-motion:reduce){.peek{transition:none}}
 
+@media(min-width:761px){.wb-feature:nth-of-type(even){grid-template-columns:1fr minmax(320px,44%)}}.wb-feature:nth-of-type(even) .wb-text{order:-1}
+@media(max-width:760px){.wb-feature .wb-text{order:-1}.wb-feature{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header id="top"><a href="#top" class="sig"><img class="seal" src="../assets/ly.svg" alt="">李沿宏</a><nav><a href="#jobs">经历</a><a href="#projects">作品</a><a href="../books/index.html">笔记 ↗</a><a class="home" href="../">进入个人网站 ↗</a></nav></header>
 <main><div class="intro"><div><h1>Wolfly<span>.</span></h1><strong>李沿宏　/　AI 产品与全栈开发</strong>
@@ -81,10 +83,16 @@ footer{justify-content:flex-end}
 </section>
 <section id="projects"><h2>个人作品 <small>PROJECTS</small><a href="../projects/">全部作品 ↗</a></h2>
 <div class="wb-feature">
-<iframe class="peek" src="../projects/?embed=showcase" title="试用 WolfPeek 项目卡生成器" loading="lazy"></iframe>
+<iframe class="peek" src="../projects/?embed=spark" title="Spark 想法工作台演示" loading="lazy"></iframe>
+<div class="wb-text"><h3>Spark <small>想法工作台</small></h3>
+<p>我常常记下一句话，过几天却忘了当时想做什么。Spark 把原话留在项目里，再按应用、科研或自媒体给出不同的起笔问题。</p>
+<a href="https://spark.wolfly.online/about">了解 Spark ↗</a><a href="../projects/#spark">看演示 ↗</a></div>
+</div>
+<div class="wb-feature">
+<iframe class="peek" src="../projects/?embed=showcase" title="试用 WolfPeek 的演示接管与重播" loading="lazy"></iframe>
 <div class="wb-text"><h3>WolfPeek <small>Codex Skill</small></h3>
 <p>我想让看作品的人能直接试一次。WolfPeek 会读项目代码，挑出最能说明用途的操作，做成一张能嵌进网页的试用卡。</p>
-<a href="../projects/#showcase">试用和导出 ↗</a><a href="https://github.com/wolflyyyyyy/wolfpeek">GitHub ↗</a></div>
+<a href="../projects/#showcase">试用和下载 ↗</a><a href="https://github.com/wolflyyyyyy/wolfpeek">GitHub ↗</a></div>
 </div>
 <div class="wb-feature">
 <iframe class="peek" src="../projects/?embed=workbench" title="试用随手工作台" loading="lazy"></iframe>
